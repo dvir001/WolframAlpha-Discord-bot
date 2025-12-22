@@ -6,6 +6,7 @@ from discord.ui import Button, View
 import time
 import ast
 import re
+import os
 
 
 class MyView(View):
@@ -123,7 +124,7 @@ class Subpod:
      return (f'[{self.img["@alt"]}]({self.img["@src"]})')
 
 
-key='YOUR API KEY'
+key=os.getenv('WOLFRAM_API_KEY', 'YOUR API KEY')
 wolfram_client=wolframResponse(key)
 
 intents = discord.Intents.default()
@@ -140,7 +141,7 @@ def result_embed(*, res, p=None):
        
     
     question=res.inputstring
-    embed=discord.Embed(title='Open in WolframAlpha', description=f'**{question}**\n' if p==None else f'**{p.title}**\n'+warn, url="https://www.wolframalpha.com/input?i="+question.replace('+','%2B').replace(' ',"+"))
+    embed=discord.Embed(title='Open in WolframAlpha', description=f'**{question}**\n' if p==None else f'**{p.title}**\n'+warn, url="https://www.wolframalpha.com/input?i="+question.replace('+','%2B').replace(' ','+'))
     
     if not res.success:
        embed.add_field(name='Error', value='WolframAlpha failed to respond')
@@ -221,4 +222,4 @@ async def wolfram(interaction, question:str):
 
 
 
-client.run("YOUR DISCORD BOT TOKEN")
+client.run(os.getenv('DISCORD_BOT_TOKEN', 'YOUR DISCORD BOT TOKEN'))
