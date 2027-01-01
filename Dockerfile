@@ -1,5 +1,8 @@
 FROM python:3.11-slim
 
+LABEL org.opencontainers.image.source="https://github.com/dvir001/WolframAlpha-Discord-bot"
+LABEL org.opencontainers.image.description="WolframAlpha Discord bot"
+
 # Set working directory
 WORKDIR /app
 

@@ -1,10 +1,6 @@
-version: '3.8'
-
 services:
   wolframbot:
-    build: 
-      context: .
-      dockerfile: Dockerfile
+    image: ${WOLFRAMBOT_IMAGE:-ghcr.io/dvir001/wolframalpha-discord-bot:latest}
     container_name: wolfram-discord-bot
     restart: unless-stopped
     environment:

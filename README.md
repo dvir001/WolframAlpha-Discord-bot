@@ -30,3 +30,11 @@ Set `BOT_OWNER_IDS` in `.env` to one or more comma-separated Discord user IDs to
 
 - `/admin servers`: lists all servers the bot is currently in with name, ID, and member count.
 - `/admin leave server`: makes the bot leave a server after confirmation (with server autocomplete).
+
+### Docker / GHCR
+
+Prebuilt multi-arch images (`linux/amd64`, `linux/arm64`) are published to GitHub Container Registry on pushes to `main`:
+
+```sh
+docker pull ghcr.io/dvir001/wolframalpha-discord-bot:latest
+```
