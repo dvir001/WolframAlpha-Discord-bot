@@ -10,6 +10,7 @@ services:
     environment:
       - WOLFRAM_API_KEY=${WOLFRAM_API_KEY}
       - DISCORD_BOT_TOKEN=${DISCORD_BOT_TOKEN}
+      - BOT_OWNER_IDS=${BOT_OWNER_IDS:-}
     volumes:
       - ./logs:/app/logs
     networks:

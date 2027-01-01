@@ -7,6 +7,7 @@ import time
 import ast
 import re
 import os
+from admin import parse_owner_ids, register_admin_commands
 
 
 class MyView(View):
@@ -131,6 +132,13 @@ intents = discord.Intents.default()
 client = discord.Client(intents=intents)
 tree = app_commands.CommandTree(client)
 
+try:
+    BOT_OWNER_IDS = parse_owner_ids(os.getenv('BOT_OWNER_IDS'))
+except ValueError as err:
+    raise SystemExit(str(err)) from err
+
+register_admin_commands(client, tree, BOT_OWNER_IDS)
+
 def result_embed(*, res, p=None):
     if res.timedout!=None:
        timedoutpod=res.timedout.split(',')
@@ -167,7 +175,7 @@ def result_embed(*, res, p=None):
 @client.event
 async def on_ready():
     await tree.sync()
-    print("Ready!")
+    print(f"Ready! Connected to {len(client.guilds)} server(s); configured {len(BOT_OWNER_IDS)} bot owner(s).")
 
 @tree.command(name='status',description='General status of the bot.')
 async def status(interaction):
@@ -222,4 +230,5 @@ async def wolfram(interaction, question:str):
 
 
 
-client.run(os.getenv('DISCORD_BOT_TOKEN', 'YOUR DISCORD BOT TOKEN'))
+if __name__ == '__main__':
+    client.run(os.getenv('DISCORD_BOT_TOKEN', 'YOUR DISCORD BOT TOKEN'))

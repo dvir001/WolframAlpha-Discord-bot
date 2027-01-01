@@ -23,3 +23,10 @@ Clicking on any button will change the embed to display that section only, embed
 
 ![](https://github.com/Eli410/WolframAlpha-Discord-bot/blob/main/DemoGif/tanxButtons.gif)
 ![](https://github.com/Eli410/WolframAlpha-Discord-bot/blob/main/DemoGif/TuringButtons.gif)
+
+### Bot Owner Admin Commands (DM Only)
+
+Set `BOT_OWNER_IDS` in `.env` to one or more comma-separated Discord user IDs to enable private DM `/admin` commands (when unset or empty, all callers are denied):
+
+- `/admin servers`: lists all servers the bot is currently in with name, ID, and member count.
+- `/admin leave server`: makes the bot leave a server after confirmation (with server autocomplete).
