@@ -8,7 +8,7 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 # Copy bot code
-COPY wolframbot.py .
+COPY wolframbot.py admin.py ./
 
 # Create logs directory
 RUN mkdir -p /app/logs
